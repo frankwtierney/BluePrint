@@ -1,0 +1,442 @@
+# BluePrint - Facilitation Guide Builder | Project Initialization
+
+## Overview
+Build a modern, minimal web application for creating branded, professionally formatted facilitation guides (FGs) using a **drag-and-drop visual WYSIWYG (What You See Is What You Get) editor**. The tool targets RAs, facilitators, and content creators who need to rapidly compose, iterate, and distribute consistent, polished educational documents without wrestling with formatting or version control.
+
+**Industry Positioning:** BluePrint functions as a specialized **content builder** (similar to Mailchimp's email designer, Canva's template system, or Wix's page builder) but tailored specifically for facilitation guide creation. Users see their final output in real-time as they compose; what they design is what exports to PDF—no surprises, no rendering issues.
+
+## Core Philosophy
+- **WYSIWYG-first** — Real-time preview of exact output; Edit/Preview toggle for final validation
+- **Minimal, sleek UI** — Clean white/light gray canvas, generous whitespace, zero unnecessary controls (inspired by modern design tools)
+- **Drag-to-add components** — No menus or dialogs; intuitive visual composition
+- **Smart defaults** — Brand settings and reusable component types eliminate repetitive configuration
+- **Component-based architecture** — Modular, stackable content blocks that conform to brand standards automatically
+- **PDF-native** — Everything exports to a pristine, print-ready PDF that matches preview exactly
+- **Document management at scale** — Organize, discover, version, and collaborate on guides across a team library
+
+## Feature Set
+
+### 1. Dashboard & Document Management (Home Screen)
+
+**Primary Interface:**
+Users land on a clean dashboard showing their guide library—the hub for all document operations.
+
+**Document Library:**
+- **List view** — Shows all guides in a table: Title | Last Modified | Status | Size | Actions
+- **Grid view** — Thumbnail previews of guides (showing first page/banner section)
+- **Search & filter** — Find guides by title, tag, or date range
+- **Sorting** — By title, date modified, date created, document type
+
+**Folder/Project Organization:**
+- **Folder structure** — Users can create folders to organize guides (e.g., "September Strategies," "Onboarding," "Training Materials")
+- **Tags** — Alternative/complementary tagging system (e.g., "#RA-Training," "#Housing," "#ParaPro-Guide")
+- **Favorites/Pinned** — Quick access to frequently-used guides
+
+**Document Actions:**
+- **New Document** — Start from blank or select a pre-built template
+- **Duplicate** — Clone an existing guide as starting point
+- **Rename**
+- **Move to Folder**
+- **Share** (future: generate shareable link or export permissions)
+- **Delete** (with soft-delete recovery option)
+- **Version history** — Right-click/menu to view all saved versions with timestamps
+
+**Status Indicators:**
+- "Saved" / "Saving..." / "Unsaved changes" (top-right of header)
+- Draft vs. Published indicator
+- Last modified date and user (if multi-user)
+
+**Create New:**
+- **Blank document** — Starts with empty canvas
+- **From template** — Choose pre-built FG structures (Instruction Section, Overview Block, Goal Setting, etc.)
+- **From existing** — Select and duplicate any guide in library
+
+---
+
+### 2. Settings Panel (Configuration & Brand Management)
+**Location:** Accessible from main nav (gear icon) or top-right menu
+
+**Brand Configuration:**
+- **Color palette editor** — Add, edit, remove brand colors (primary, secondary, accent, alert, info, etc.)
+  - Hex input field + visual color picker
+  - Palette preview showing all active colors
+  - Apply global color changes across all guides using that palette
+- **Font selection** — Separate controls for headers (H1, H2, H3) and body text
+  - Predefined font options (Inter, Helvetica Neue, Georgia, etc.) or custom import
+  - Font size presets for each heading level
+  - Line height and letter spacing controls
+- **Logo upload and placement** — Logo positioning (top-left, top-center, top-right) and sizing
+- **Default spacing/padding standards** — Standardized margin and padding presets (compact, normal, generous)
+
+**Custom Component Definitions:**
+Create reusable, branded component types that auto-populate in the builder component library:
+- **Call-out box types** — Define name, background color, text color, border color, icon (from asset library)
+  - Example templates: "ParaPro Note," "Alert," "Tip," "Question," "Key Learning," "Modification"
+  - Each type saves as a component preset; users can override per-instance if needed
+- **Banner templates** — Background color, text alignment, icon placement, height options
+- **Heading styles** — Pre-styled H1, H2, H3 with saved color and sizing
+- **Button styles** — CTA button presets (color, text, hover states)
+
+All custom components appear in the **component library sidebar** in the builder; new additions populate automatically.
+
+**Organization Settings:**
+- Default folder structure (create standard folders for your team)
+- Guide naming conventions or templates
+- Default metadata fields (strategy name, facilitator, target audience, etc.)
+
+**Noun Project Integration:**
+- OAuth connection to NP Pro account (one-time setup)
+- Display connected status and monthly API quota usage (e.g., "2,340 / 5,000 icons used this month")
+- Disconnect option
+
+---
+
+### 3. Asset Library (Media & Icon Management)
+**Location:** Sidebar tab in builder or dedicated library view from dashboard
+
+**Local File Management:**
+- **Drag-and-drop upload** or click-to-browse (SVG, PNG, JPG)
+- **Organize into categories** — Icons, Banners, Backgrounds, Photos, Diagrams
+- **Manual tagging on upload** — User assigns descriptive tags (e.g., "icon-checkmark," "success," "outline," "color")
+- **Bulk upload** — Upload multiple files at once
+- **Rename and edit metadata** — Change file names and tags after upload
+
+**Noun Project Integration:**
+- **Integrated search interface** (requires active OAuth connection)
+- **Search by keyword** or browse NP categories
+- **Preview thumbnails** before download
+- **One-click import** — Click to download icon → auto-imports to your library as SVG
+- **Auto-tagging** — Icons tagged with "noun-project" + NP category and original tags
+- **Usage tracking** — See which NP icons you've downloaded (for attribution if needed)
+
+**SVG Color Override:**
+- When an SVG is placed in the canvas, a **color override option** appears in the properties panel
+- **Color picker** allows recoloring SVG to any hex value
+- **Quick-access brand palette** — Click to apply any brand color with one click
+- **Maintains original** — Override doesn't affect the stored asset; future placements show original color unless re-overridden
+
+**Asset Discovery:**
+- **Search bar** — Find by filename or tag
+- **Filter by type** — Show only icons, banners, photos, etc.
+- **Sortable columns** — By name, date added, most-used, file type
+- **Quick preview on hover** — Thumbnail pop-up
+- **Color-coded badges** — Visual indicator of asset type (icon, banner, photo)
+
+**Asset Sharing (Future):**
+- Save favorites and share asset collections with team members
+- Lock certain assets to prevent accidental deletion
+
+---
+
+### 4. Builder Canvas (Main Editing Interface)
+
+**Layout & Responsive Design:**
+
+```
+┌─────────────────────────────────────────────────────────┐
+│  BluePrint  │ [Document Title] [Saved]  │ [⚙️] [📋] │ [Edit/Preview Toggle] [Export PDF] │
+├────────────┬─────────────────────────────────┬──────────┤
+│ Component  │                                 │          │
+│ Library    │    CANVAS (WYSIWYG)             │ Properties
+│ (Left)     │    - White background           │ Panel
+│            │    - Print-safe margins         │ (Right)
+│ • Layouts  │    - Real-time rendering        │          │
+│ • Content  │    - Drag to reorder            │ • Content
+│ • Callouts │    - Click to edit              │ • Colors
+│ • Custom   │                                 │ • Advanced
+│            │    [Component] [Component]      │          │
+│            │    [Component]                  │          │
+│            │                                 │          │
+└────────────┴─────────────────────────────────┴──────────┘
+```
+
+**Edit Mode (Default):**
+- **Left sidebar: Component Library** — Organized by category (Layouts, Content, Callouts, Specialized, Prebuilt Sections)
+- **Center: Canvas** — White background, print-safe dimensions (8.5" x 11", A4, etc.)
+  - Real-time WYSIWYG rendering of all components
+  - Drag components to reorder (visual feedback: hover highlights, drop zone shows insertion point)
+  - Click any component to select (blue outline + properties panel updates)
+  - Right-click for context menu (duplicate, delete, style, lock)
+  - Undo/redo (Ctrl+Z / Ctrl+Y or Cmd+Z / Cmd+Y)
+- **Right sidebar: Properties Panel** — Context-sensitive editor
+  - Content text areas (rich text where applicable)
+  - Color picker (defaults to brand palette; custom hex option)
+  - Icon/image selector (quick access to asset library)
+  - Dropdown selectors for predefined options (spacing, alignment, font size, etc.)
+  - Advanced toggle to reveal padding, margins, borders
+
+**Preview Mode:**
+- Canvas becomes **full-width, locked, read-only**
+- All sidebars hidden
+- Shows exact PDF output—WYSIWYG validation
+- Minimal UI: only document title and "Back to Edit" button visible
+- User can scroll through full guide to see pagination/page breaks
+
+**Edit/Preview Toggle:**
+- **Location:** Top-right corner, always visible
+- **Appearance:** Two buttons ("Edit" / "Preview"), current mode highlighted
+- **Behavior:** Instant switch, state preserved (canvas position, selected component)
+- Clean, minimal styling—doesn't distract from content
+
+**Component Selection & Context Menu:**
+- Hover over component → "Copy" and "Delete" buttons appear (or right-click for full menu)
+- Right-click context menu: Copy, Paste, Duplicate, Delete, Lock, Style Reset
+- Selected component shows blue outline + properties panel opens automatically
+
+---
+
+### 5. Component Types & Library
+
+**Layout Components:**
+- **Blank Layouts** — Grid systems: 1-col, 2-col, 3-col, 1:2 ratio, 2:1 ratio, 1:3 ratio, 3:1 ratio, asymmetric options
+  - Drag content blocks into columns
+  - Responsive column sizing on resize
+- **Banner** — Full-width header section
+  - Background color, text alignment, optional icon, optional background image
+  - Height options (short, medium, tall)
+
+**Content Blocks:**
+- **Heading** (H1, H2, H3) — Auto-styled per brand settings; color override available
+- **Paragraph** — Rich text editor (bold, italic, underline, links, ordered/unordered lists, text alignment)
+- **Image** — From asset library or direct upload; sizing options (100% width, fixed size, thumbnail); optional caption
+- **Divider** — Horizontal line; optional label or spacing control
+- **Spacer** — Invisible vertical gap; standardized heights (4px, 8px, 16px, 24px, 32px)
+
+**Custom Call-Out Boxes:**
+- Dynamically populated from brand settings
+- Pre-styled with colors, icons, borders (inherited from component definitions)
+- Content text field for message
+- Optional title field
+- Users can override styles per-instance (change color, swap icon, etc.) if needed
+
+**Specialized Components:**
+- **Table** — Drag-to-add rows/columns, header row styling, stripe rows option, cell text wrapping
+- **Instruction Block** — Section title + time badge automatically positioned in header; numbered steps with mixed content nesting (add paragraphs, images, call-outs inside steps)
+- **Step Sequencer / Process Block** — Separate input fields for each step; auto-numbered; each step renders as distinct card or collapsed list item; optional step title + description; easily add/remove steps
+- **Checklist** — Bulleted or numbered items with checkbox styling; collapsible section option
+- **Two-Column Info Block** — Left: icon + bold title + bulleted list; Right: icon + bold title + bulleted list (used for Outcomes + Materials, for example)
+- **Materials List** — Formatted as sidebar-style card with icons for each material
+- **Time Badge** — Displays duration estimate; commonly placed in section headers; pre-styled
+
+**Prebuilt Sections (Templates within templates):**
+- **Instruction Section** — Title + time badge + framing paragraph + numbered steps with callout nesting
+- **Overview Block** — Title + definition paragraph + two-column layout (learning outcomes left, materials right)
+- **Goal Setting Section** — Three-column layout (academic / personal-wellness / involvement) with prompt text
+- **Wrap-Up / Closure** — Appreciation message + reinforcement text + bulleted next steps + resource links
+- **Safety Walkthrough** — Framing paragraph + checklist + key considerations call-out
+
+Click to insert entire prebuilt section; all content is editable in-place.
+
+---
+
+### 6. Export & Output
+
+**PDF Export:**
+- **Button location:** Top-right nav
+- **Process:** One-click export
+- **Output:** Applies all brand settings (colors, fonts, logos, spacing standards)
+- **Rendering:** Preserves layout and spacing exactly as preview shows (pixel-perfect WYSIWYG)
+- **Download:** Automatic, named "[DocumentTitle]_[Date].pdf" (e.g., "Roommate-CheckPoints_Sept-2025.pdf")
+- **Page breaks:** Automatic based on content flow; user can force page breaks via Divider component if needed
+
+**File Management & Versioning:**
+- **Auto-save** — Indicator shows "Saved" / "Saving..." / "Unsaved changes"
+- **Version history** — Access via dashboard or document menu
+  - Shows all saved versions with timestamps
+  - Restore to any previous version with one click
+  - Shows who made changes (if multi-user)
+  - Preview older versions without loading
+- **File naming** — Edit document title inline; title used in exports
+- **File list/dashboard** — Return to library to access other documents
+
+**Future Export Options (Post-V1):**
+- Export as HTML (for web-based sharing, LMS integration)
+- Export as DOCX (for Word editing/distribution)
+- Print-to-PDF from preview mode
+
+---
+
+### 7. UI/UX Design Principles
+
+**Visual Design:**
+- **Color palette:** Mostly white (#FFF) or very light gray (#F9F9F9) canvas; dark gray (#333) for text; brand colors used as accents and interactive elements
+- **Typography:** Clean, modern sans-serif (e.g., Inter, Helvetica Neue); 16px base body, generous line-height (1.6)
+- **Icons:** Minimal, outlined style (or imported from Noun Project); consistent sizing
+- **Spacing:** Generous margins and padding; breathing room between sections; no cramped UI
+- **Shadows/Depth:** Minimal; subtle shadows only on sidebars/panels and selected components
+- **Motion:** Smooth transitions on hover, click, and mode switching; no jarring jumps
+
+**Interaction Patterns (WYSIWYG Best Practices):**
+- **Drag-to-reorder** — Components move intuitively; visual drop-zone indicator shows insertion point
+- **Click-to-edit** — Select any component; properties panel auto-opens
+- **Hover feedback** — Buttons and components show subtle color change or scale on hover
+- **Selection states** — Blue outline (2px) around selected component; matching highlight in properties panel
+- **Real-time validation** — Changes apply instantly; no "apply" or "save" buttons per component (auto-save handles persistence)
+- **Undo/redo** — Works as expected; keyboard shortcuts and optional menu access
+- **Modals minimized** — Use inline editing where possible; modals only for settings, file ops, and confirmations
+
+**Responsiveness:**
+- **Primary design:** Desktop/laptop (1920px and up)
+- **Tablet support:** Simplified sidebar layout; smaller canvas view
+- **Mobile:** Responsive UI, but editing experience optimized for larger screens (design for desktop, test mobile gracefully)
+
+---
+
+### 8. File Management Architecture
+
+**Document Structure:**
+```
+BluePrint Library
+├── Folder: "September Strategies"
+│   ├── Roommate CheckPoints (document)
+│   ├── Hidden Directives (document)
+│   └── Goal Setting (document)
+├── Folder: "Training Materials"
+│   ├── ParaPro Onboarding (document)
+│   └── RA Development Guide (document)
+├── Folder: "Archived"
+│   └── Old Format Guide v1 (document)
+└── Quick Access (pinned guides)
+    ├── Roommate CheckPoints (shortcut)
+    └── ParaPro Onboarding (shortcut)
+```
+
+**Document Metadata:**
+- Title
+- Last modified (date & time)
+- Created (date)
+- Folder/tags
+- Size (approx. KB)
+- Status (draft, published, archived)
+- Version count (how many versions exist)
+- Author (if multi-user)
+
+**Version History:**
+- Every save creates a timestamped checkpoint
+- Users can browse versions, preview, and restore
+- Limit stored versions (e.g., keep last 20 or 30 days of history)
+- Option to "publish" a version as final (prevents accidental overwrites)
+
+**Soft Delete & Recovery:**
+- Delete moves documents to "Trash" folder (recoverable for 30 days)
+- Permanent delete after 30 days or manual empty trash
+- Restore from trash with one click
+
+**Search & Discovery:**
+- Global search bar on dashboard (searches title, content, tags, metadata)
+- Filter by folder, date range, document type, status
+- Saved searches/filters (e.g., "All RA guides modified this month")
+
+---
+
+### 9. Technical Requirements
+
+**Frontend Stack:**
+- React (functional components, hooks)
+- Tailwind CSS (utility-first styling)
+- Drag-and-drop library (react-beautiful-dnd or dnd-kit)
+- State management (Context API or Zustand for lightweight architecture)
+- React Hook Form (optional, for settings/metadata forms)
+- html2pdf or similar for PDF generation
+
+**Backend/Integration (V1 Scope):**
+- Noun Project OAuth handler
+- Local storage or cloud storage (Firebase, Supabase, or similar) for document persistence
+- Version history storage (JSON snapshots or similar)
+- Basic file operations (CRUD for documents)
+
+**Data Structure:**
+```javascript
+// Document schema
+{
+  id: "doc-12345",
+  title: "Roommate CheckPoints",
+  folderId: "folder-sept-strategies",
+  tags: ["housing", "RA-training"],
+  components: [
+    { id: "comp-1", type: "banner", content: "...", properties: {...} },
+    { id: "comp-2", type: "heading", content: "...", properties: {...} },
+    // ...
+  ],
+  brandSettingsSnapshot: { colors: {...}, fonts: {...} },
+  metadata: {
+    createdAt: "2025-09-01T10:30:00Z",
+    lastModified: "2025-09-15T14:22:00Z",
+    status: "draft",
+    author: "user-456"
+  }
+}
+
+// Brand settings schema
+{
+  userId: "user-456",
+  colors: { primary: "#0066CC", secondary: "#00A86B", ... },
+  fonts: { header: "Inter", body: "Helvetica Neue", ... },
+  customComponents: [
+    { id: "parapro", name: "ParaPro Note", bgColor: "#FFE5CC", icon: "📋", ... },
+    // ...
+  ],
+  nounProjectAuth: { accessToken: "...", expiresAt: "..." }
+}
+```
+
+---
+
+### 10. Success Criteria for V1
+
+✅ **Dashboard:** Users can create new documents, view library, organize into folders  
+✅ **WYSIWYG Canvas:** Drag-and-drop components, real-time visual rendering  
+✅ **Component Library:** All component types available and working (layouts, content, callouts, specialized)  
+✅ **Settings:** Custom components and brand colors defined and applied globally  
+✅ **Asset Library:** Upload, organize, tag, and insert images/icons; Noun Project search integrated  
+✅ **SVG Color Override:** Change SVG colors to match brand palette  
+✅ **Edit/Preview Toggle:** Clean switch between edit mode (full controls) and preview mode (PDF representation)  
+✅ **Properties Panel:** Context-sensitive editing of content, colors, and styles  
+✅ **PDF Export:** One-click export with all brand settings applied, pixel-perfect rendering  
+✅ **File Management:** Save, rename, organize into folders, version history, undo/redo  
+✅ **UI Minimal & Sleek:** No clutter, generous spacing, inspired by Mailchimp/Canva/Figma  
+✅ **Auto-save:** Indicator shows save status; documents persist  
+
+---
+
+### 11. Nice-to-Haves (Post-V1)
+
+- Keyboard shortcuts reference (help modal)
+- Duplicate document
+- Share/collaboration (link sharing, edit permissions)
+- Template library (pre-made FG templates for common strategies)
+- Export to HTML and DOCX
+- Multi-user support (teams, permissions, activity log)
+- Noun Project quota dashboard
+- Guide-to-guide templating (use guide as template for new guide)
+- Batch operations (bulk tag, bulk delete, bulk move)
+
+---
+
+### 12. Competitive Reference
+
+**Inspired by but distinct from:**
+- **Mailchimp Email Builder** — Sidebar component library, drag-to-add, real-time preview, properties panel
+- **Canva** — Template system, asset library, brand kit, one-click export
+- **Wix Page Builder** — WYSIWYG editing, responsive layouts, customizable components
+- **Figma** — Component variants, reusable styles, collaborative UI
+- **Microsoft Word** — Familiar to end-users, but without the formatting headaches
+
+BluePrint distills these patterns into a **focused, single-purpose tool**: build beautiful facilitation guides fast, with zero formatting friction, perfect every time.
+
+---
+
+## Deliverable
+
+A working React application that demonstrates:
+
+1. **Dashboard with document library** (list, grid, search, folders, tags)
+2. **Settings panel** (brand colors, custom components, Noun Project OAuth)
+3. **Asset library** (local upload + NP search, tagging, color override)
+4. **WYSIWYG builder canvas** (drag-and-drop components, real-time rendering)
+5. **Component library sidebar** (organized by category, drag-to-add)
+6. **Properties panel** (context-sensitive editing)
+7. **Edit/Preview toggle** (instant switch, clean preview mode)
+8. **PDF export** (one-click, brand-applied, pixel-perfect)
+9. **File management** (save, version history, undo/redo, organize)
+10. **Minimal, sleek UI** (inspired by modern design tools, zero clutter)

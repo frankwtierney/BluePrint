@@ -1,0 +1,84 @@
+The file 20251016145245_convert_accrual_columns_to_accruals_array.sql is the problematic migration. This migration converted the accountability_entries table from having three separate columns:
+
+accrual_type
+accrual_amount
+accrual_is_positive
+Into a single accruals JSONB array column.
+
+/*
+  # Convert Single Accrual Columns to Accruals Array
+
+  1. Changes
+    - Add new `accruals` column (jsonb array)
+    - Migrate existing accrual data from separate columns to array format
+    - Remove old accrual columns (accrual_type, accrual_amount, accrual_is_positive)
+    
+  2. Migration Process
+    - Creates new `accruals` column to hold array of accrual objects
+    - Converts existing accrual data from three separate columns into single-item arrays
+    - Each accrual object has: type, amount, isPositive
+    - Preserves all existing accrual data
+    - Removes the old separate columns
+    
+  3. Benefits
+    - Allows multiple accrual types per accountability entry
+    - Example: 0.5 vacation + 0.5 sick on same day
+    - Cleaner audit trail and reporting
+    - Matches industry HR system best practices
+    
+  4. Important Notes
+    - Data is preserved during migration
+    - Single accruals become single-item arrays
+    - Entries without accruals remain unchanged (NULL)
+*/
+
+-- Only proceed if accountability_entries table exists
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM information_schema.tables 
+    WHERE table_name = 'accountability_entries'
+  ) THEN
+    -- Add new accruals array column if it doesn't exist
+    IF NOT EXISTS (
+      SELECT 1 FROM information_schema.columns 
+      WHERE table_name = 'accountability_entries' AND column_name = 'accruals'
+    ) THEN
+      ALTER TABLE accountability_entries ADD COLUMN accruals jsonb;
+    END IF;
+
+    -- Migrate existing accrual data from separate columns to array format
+    -- Only update rows that have accrual data (where accrual_type is not null)
+    UPDATE accountability_entries 
+    SET accruals = jsonb_build_array(
+      jsonb_build_object(
+        'type', accrual_type,
+        'amount', accrual_amount,
+        'isPositive', accrual_is_positive
+      )
+    )
+    WHERE accrual_type IS NOT NULL AND accruals IS NULL;
+
+    -- Drop the old separate accrual columns if they exist
+    IF EXISTS (
+      SELECT 1 FROM information_schema.columns 
+      WHERE table_name = 'accountability_entries' AND column_name = 'accrual_type'
+    ) THEN
+      ALTER TABLE accountability_entries DROP COLUMN accrual_type;
+    END IF;
+
+    IF EXISTS (
+      SELECT 1 FROM information_schema.columns 
+      WHERE table_name = 'accountability_entries' AND column_name = 'accrual_amount'
+    ) THEN
+      ALTER TABLE accountability_entries DROP COLUMN accrual_amount;
+    END IF;
+
+    IF EXISTS (
+      SELECT 1 FROM information_schema.columns 
+      WHERE table_name = 'accountability_entries' AND column_name = 'accrual_is_positive'
+    ) THEN
+      ALTER TABLE accountability_entries DROP COLUMN accrual_is_positive;
+    END IF;
+  END IF;
+END $$;
